@@ -3,6 +3,7 @@
 
 # Local / editor files
 .env
+.hormachuelos/
 *.log
 .idea/
 .vscode/

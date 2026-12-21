@@ -18,9 +18,12 @@ $jsPath = $_SERVER['DOCUMENT_ROOT'] . '/clinic_system/public/assets/js/';
 <header class="bg-teal-600 dark:bg-teal-800 text-white shadow-lg sticky top-0 z-30">
     <div class="px-4 sm:px-6 lg:px-8 py-4">
         <div class="flex justify-between items-center">
-            <div>
-                <h1 class="text-xl md:text-2xl font-bold">🏥 Student Demography Information</h1>
-                <p class="text-teal-100 dark:text-teal-200 mt-0.5 text-xs md:text-sm">Clinic Patient Record System</p>
+            <div class="flex items-center gap-3">
+                <img src="<?php echo BASE_URL; ?>assets/img/softnet.png" alt="SOFTNET Information Technology Center, Inc. logo" width="48" height="48" class="w-12 h-12 rounded-lg bg-white overflow-hidden block">
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold">🏥 Student Demography Information</h1>
+                    <p class="text-teal-100 dark:text-teal-200 mt-0.5 text-xs md:text-sm">SOFTNET Information Technology Center, Inc.</p>
+                </div>
             </div>
             <button id="theme-toggle" type="button" class="text-teal-100 dark:text-teal-200 hover:text-white focus:outline-none focus:ring-2 focus:ring-white rounded-lg p-2.5">
                 <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
