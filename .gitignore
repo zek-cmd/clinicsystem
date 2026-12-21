@@ -1,0 +1,10 @@
+# Build tool binary (Tailwind CLI, ~130 MB) - download it yourself instead of storing it
+/bin/
+
+# Local / editor files
+.env
+*.log
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
