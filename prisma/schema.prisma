@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Same table the PHP system created in database.sql, column for column.
+model Patient {
+  id              Int      @id @default(autoincrement())
+  studentNo       String?  @map("student_no") @db.VarChar(50)
+  fullName        String   @map("full_name") @db.VarChar(150)
+  age             Int?
+  gender          String?  @db.VarChar(20)
+  contactNo       String?  @map("contact_no") @db.VarChar(30)
+  address         String?  @db.Text
+  guardianName    String?  @map("guardian_name") @db.VarChar(150)
+  sectionCourse   String?  @map("section_course") @db.VarChar(100)
+  healthCondition String?  @map("health_condition") @db.Text
+  remarks         String?  @db.Text
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+
+  @@map("patients")
+}

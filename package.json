@@ -1,0 +1,33 @@
+{
+  "name": "clinicsystem",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@prisma/client": "6.16.3",
+    "next": "15.5.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "allowScripts": {
+    "@prisma/client@6.16.3": true,
+    "prisma@6.16.3": true,
+    "@prisma/engines@6.16.3": true,
+    "@tailwindcss/oxide@4.1.14": true,
+    "sharp@0.34.5": true
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.14",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "prisma": "6.16.3",
+    "tailwindcss": "4.1.14",
+    "typescript": "^5"
+  }
+}
