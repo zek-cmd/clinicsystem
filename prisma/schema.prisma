@@ -24,3 +24,17 @@ model Patient {
 
   @@map("patients")
 }
+
+// Login account for the clinic staff. Passwords are stored as scrypt hashes
+// (see src/lib/password.ts), never as plain text.
+model Admin {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique @db.VarChar(50)
+  password  String   @db.VarChar(255)
+  fullName  String?  @map("full_name") @db.VarChar(150)
+  role      String   @default("admin") @db.VarChar(20)
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+
+  @@map("admins")
+}

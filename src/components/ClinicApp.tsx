@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Header from "@/components/Header";
 import RecordsPanel from "@/components/RecordsPanel";
 import ReportPanel from "@/components/ReportPanel";
+import AccountsPanel from "@/components/AccountsPanel";
 import PatientForm, { toFormData } from "@/components/PatientForm";
 import type { Patient, PatientFormData, WeeklyRow } from "@/lib/types";
 
@@ -23,7 +24,7 @@ export default function ClinicApp({
   const [totalRecords, setTotalRecords] = useState(initialTotalRecords);
   const [search, setSearch] = useState("");
   const [searching, setSearching] = useState(false);
-  const [activeTab, setActiveTab] = useState<"records" | "report">("records");
+  const [activeTab, setActiveTab] = useState<"records" | "report" | "accounts">("records");
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editMode, setEditMode] = useState(false);
@@ -32,10 +33,10 @@ export default function ClinicApp({
   // The old app remembered the active tab in sessionStorage.
   useEffect(() => {
     const saved = sessionStorage.getItem("activeTab");
-    if (saved === "report" || saved === "records") setActiveTab(saved);
+    if (saved === "report" || saved === "records" || saved === "accounts") setActiveTab(saved);
   }, []);
 
-  function switchTab(tab: "records" | "report") {
+  function switchTab(tab: "records" | "report" | "accounts") {
     setActiveTab(tab);
     sessionStorage.setItem("activeTab", tab);
   }
@@ -198,6 +199,26 @@ export default function ClinicApp({
                 </svg>
                 Weekly Report
               </button>
+
+              <button
+                id="tab-accounts"
+                onClick={() => switchTab("accounts")}
+                className={`tab-button inline-flex items-center gap-2 px-1 py-4 text-sm font-medium border-b-2 transition-colors duration-200 whitespace-nowrap ${
+                  activeTab === "accounts"
+                    ? "text-teal-600 dark:text-teal-400 border-teal-600 dark:border-teal-400"
+                    : "text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600"
+                }`}
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  />
+                </svg>
+                Accounts
+              </button>
             </nav>
           </div>
 
@@ -216,6 +237,10 @@ export default function ClinicApp({
 
             <div id="panel-report" className={`tab-panel ${activeTab === "report" ? "" : "hidden"}`}>
               <ReportPanel weeklyReport={weeklyReport} />
+            </div>
+
+            <div id="panel-accounts" className={`tab-panel ${activeTab === "accounts" ? "" : "hidden"}`}>
+              <AccountsPanel />
             </div>
           </div>
         </div>

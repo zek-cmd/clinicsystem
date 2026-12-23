@@ -1,9 +1,21 @@
 "use client";
 
+import { useState } from "react";
 import { useTheme } from "@/lib/useTheme";
 
 export default function Header() {
   const { dark, toggle } = useTheme();
+  const [signingOut, setSigningOut] = useState(false);
+
+  async function handleLogout() {
+    setSigningOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } finally {
+      // The cookie is gone, so this lands on the sign-in form.
+      window.location.href = "/login";
+    }
+  }
 
   return (
     <header className="bg-teal-600 dark:bg-teal-800 text-white shadow-lg sticky top-0 z-30">
@@ -26,6 +38,7 @@ export default function Header() {
               </p>
             </div>
           </div>
+          <div className="flex items-center gap-1">
           <button
             id="theme-toggle"
             type="button"
@@ -56,6 +69,16 @@ export default function Header() {
               </svg>
             )}
           </button>
+          <button
+            id="logout-button"
+            type="button"
+            onClick={handleLogout}
+            disabled={signingOut}
+            className="text-teal-100 dark:text-teal-200 hover:text-white focus:outline-none focus:ring-2 focus:ring-white rounded-lg px-3 py-2 text-sm font-medium disabled:opacity-60"
+          >
+            {signingOut ? "Signing out..." : "Sign out"}
+          </button>
+          </div>
         </div>
       </div>
     </header>
